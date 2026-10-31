@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+
+import argparse
+import os
+import shlex
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+
+IMAGE = "opencode-sandbox"
+PROXY = ""
+
+def parse_args() -> tuple[argparse.Namespace, list[str]]:
+    parser = argparse.ArgumentParser(
+        description="Run OpenCode in the project container with optional profiles."
+    )
+    parser.add_argument(
+        "--project",
+        action="append",
+        type=Path,
+        help="Project directory to mount. May be provided multiple times; defaults to the current directory.",
+    )
+    parser.add_argument(
+        "--profile",
+        help="OpenCode profile name under dotfiles/config/opencode/profiles.",
+    )
+    return parser.parse_known_args()
+
+
+def main() -> int:
+    args, opencode_args = parse_args()
+    if not opencode_args:
+        opencode_args = ["opencode", "--standalone"]
+    home_dir = Path.home()
+    config_root = home_dir / ".config" / "opencode"
+    data_dir = home_dir / ".local" / "share" / "opencode"
+    profile = args.profile or os.environ.get("OPENCODE_PROFILE")
+
+    projects = []
+    project_args = args.project or [Path.cwd()]
+    for project in project_args:
+        project = project.expanduser().resolve()
+        if not project.is_dir():
+            print(f"Project directory not found: {project}", file=sys.stderr)
+            return 1
+        projects.append(project)
+
+    runtime = shutil.which("podman") or shutil.which("docker")
+    if runtime is None:
+        print("Error: neither 'podman' nor 'docker' is installed or in PATH.", file=sys.stderr)
+        return 1
+
+    data_dir.mkdir(parents=True, exist_ok=True)
+
+    if profile:
+        config_dir = config_root / "profiles" / profile
+        if not config_dir.is_dir():
+            print(f"OpenCode profile not found: {config_dir}", file=sys.stderr)
+            return 1
+    else:
+        config_dir = config_root
+
+    if not config_root.is_dir():
+        print(f"OpenCode config directory not found: {config_root}", file=sys.stderr)
+        return 1
+
+    opencode_config_dir = config_dir if profile else config_root
+
+    command = [
+        runtime,
+        "run",
+        "-it",
+        "--rm",
+        "--network",
+        "host",
+        "-e",
+        "OPENCODE_EXPERIMENTAL=true",
+        "-e",
+        f"HOME={home_dir}",
+        "-e",
+        f"OPENCODE_PROXY={PROXY}",
+        "-e",
+        f"OPENCODE_CONFIG_DIR={opencode_config_dir}",
+        "-e",
+        f"http_proxy={PROXY}",
+        "-e",
+        f"https_proxy={PROXY}",
+        "-e",
+        "no_proxy=localhost,127.0.0.1",
+        "-e",
+        f"HTTP_PROXY={PROXY}",
+        "-e",
+        f"HTTPS_PROXY={PROXY}",
+        "-e",
+        "NO_PROXY=localhost,127.0.0.1",
+        "-v",
+        f"{config_root}:{config_root}",
+        "-v",
+        f"{data_dir}:{data_dir}",
+    ]
+
+    # openspec
+    openspec_dir = home_dir / ".config" / "openspec"
+    openspec_dir.mkdir(parents=True, exist_ok=True)
+    command += ["-v", f"{openspec_dir}:{openspec_dir}"]
+
+    # projects
+    for project in projects:
+        command.extend(("-v", f"{project}:{project}"))
+
+    command.extend(("--workdir", str(projects[0]), IMAGE))
+    command.extend(opencode_args)
+    print(f"Running: {shlex.join(command)}", flush=True)
+    return subprocess.run(command).returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

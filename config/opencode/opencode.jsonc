@@ -1,0 +1,137 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // provider toggle
+  "disabled_providers": [],
+  // disable automatic updating
+  "autoupdate": false,
+  // disable sharing of conversations
+  "share": "disabled",
+  // compaction
+  "compaction": {
+    "auto": true,
+    "prune": true
+  },
+  // watcher
+  "watcher": {
+    "ignore": [
+      "node_modules/**",
+      "dist/**",
+      ".git/**",
+      "*.lock",
+      "**/*.log",
+      ".cache/**",
+      "build/**",
+      "__pycache__/**",
+      ".venv/**",
+      "venv/**"
+    ]
+  },
+  // instructions
+  "instructions": [
+    "{env:HOME}/.config/opencode/AGENTS.md"
+  ],
+  // permissions
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.dev.vars": "deny",
+      "*.env.example": "allow"
+    },
+    "edit": {
+      "*": "allow"
+    },
+    "bash": {
+      "*": "ask",
+      // core-utils
+      "ls *": "allow",
+      "cat *": "allow",
+      "head *": "allow",
+      "tail *": "allow",
+      "find *": "allow",
+      "rg *": "allow",
+      "grep *": "allow",
+      "pwd": "allow",
+      "echo *": "allow",
+      "printf *": "allow",
+      "sort *": "allow",
+      "uniq *": "allow",
+      "wc *": "allow",
+      "cut *": "allow",
+      "awk *": "allow",
+      "sed *": "allow",
+      "tr *": "allow",
+      "xargs *": "allow",
+      "tee *": "allow",
+      "diff *": "allow",
+      "comm *": "allow",
+      "paste *": "allow",
+      "column *": "allow",
+      // filesystem
+      "mkdir *": "allow",
+      "cp *": "allow",
+      "mv *": "allow",
+      "rm *": "ask",
+      "rm -rf *": "deny",
+      // git
+      "git status *": "allow",
+      "git diff *": "allow",
+      "git log *": "allow",
+      "git branch *": "allow",
+      "git show *": "allow",
+      "git stash list *": "allow",
+      "git remote *": "allow",
+      "git fetch *": "allow",
+      "git add *": "allow",
+      "git commit *": "allow",
+      "git checkout *": "allow",
+      "git switch *": "allow",
+      "git merge *": "allow",
+      "git clone *": "allow",
+      "git pull *": "allow",
+      "git init *": "allow",
+      "git worktree *": "allow",
+      "git rebase *": "allow",
+      "git push *": "allow",
+      "git reset --soft *": "allow",
+      "git reset --hard *": "deny",
+      "git push --force *": "deny",
+      // openspec
+      "openspec *": "allow",
+      // system
+      "which *": "allow",
+      "type *": "allow",
+      "file *": "allow",
+      "stat *": "allow",
+      "du *": "allow",
+      "df *": "allow",
+      "env": "allow",
+      "printenv *": "allow",
+      "uname *": "allow",
+      "hostname": "allow",
+      "whoami": "allow",
+      "id": "allow",
+      "date *": "allow"
+    },
+    "skill": {
+      "*": "allow"
+    }
+  },
+  // lsp
+  "lsp": true,
+  "mcp": {
+    "servers": {
+      "codegraph": {
+        "type": "local",
+        "command": [
+          "codegraph",
+          "serve",
+          "--mcp"
+        ],
+        "disabled": false,
+        "codemode": false
+      }
+    }
+  }
+}

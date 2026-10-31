@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+
+import argparse
+import os
+import shlex
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+IMAGE = "claude-sandbox"
+PROXY = ""  # e.g. "http://127.0.0.1:3128"
+
+
+def parse_args():
+    p = argparse.ArgumentParser(allow_abbrev=False)
+    p.add_argument("--project", action="append", type=Path)
+    p.add_argument("--profile")
+    return p.parse_known_args()
+
+
+def main() -> int:
+    args, claude_args = parse_args()
+
+    home_dir = Path.home()
+    config_root = home_dir / ".config" / "claude"
+    profile = args.profile or os.environ.get("CLAUDE_PROFILE")
+    config_dir = config_root / "profiles" / profile if profile else config_root
+
+    if not config_dir.is_dir():
+        print(f"Claude config directory not found: {config_dir}", file=sys.stderr)
+        return 1
+
+    # claude args
+    if not claude_args:
+        claude_args = ["claude"]
+    elif claude_args[0] != "claude":
+        claude_args = ["claude", *claude_args]
+
+    # mcp config
+    mcp_config = config_root / "mcp.json"
+    if mcp_config.is_file():
+        claude_args += ["--mcp-config", str(mcp_config)]
+
+    projects = []
+    for project in args.project or [Path.cwd()]:
+        project = project.expanduser().resolve()
+        if not project.is_dir():
+            print(f"Project directory not found: {project}", file=sys.stderr)
+            return 1
+        projects.append(project)
+
+    runtime = shutil.which("podman") or shutil.which("docker")
+    if runtime is None:
+        print("Error: neither podman nor docker found.", file=sys.stderr)
+        return 1
+
+    cmd = [runtime, "run", "-it", "--rm", "--network", "host"]
+
+    if Path(runtime).name == "podman":
+        cmd += ["--userns=keep-id", "--security-opt", "label=disable"]
+    else:
+        cmd += ["--user", f"{os.getuid()}:{os.getgid()}"]
+
+    cmd += ["-e", f"HOME={home_dir}", "-e", f"CLAUDE_CONFIG_DIR={config_dir}"]
+
+    # forward API key if you use one instead of OAuth login
+    if "ANTHROPIC_API_KEY" in os.environ:
+        cmd += ["-e", "ANTHROPIC_API_KEY"]
+
+    if PROXY:
+        for k in ("http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY"):
+            cmd += ["-e", f"{k}={PROXY}"]
+        for k in ("no_proxy", "NO_PROXY"):
+            cmd += ["-e", f"{k}=localhost,127.0.0.1"]
+
+    cmd += ["-v", f"{config_root}:{config_root}"]
+
+    # openspec
+    openspec_dir = home_dir / ".config" / "openspec"
+    openspec_dir.mkdir(parents=True, exist_ok=True)
+    cmd += ["-v", f"{openspec_dir}:{openspec_dir}"]
+
+    # projects
+    for project in projects:
+        cmd += ["-v", f"{project}:{project}"]
+    cmd += ["--workdir", str(projects[0]), IMAGE, *claude_args]
+
+    print(f"Running: {shlex.join(cmd)}", flush=True)
+    return subprocess.run(cmd).returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -457,6 +457,20 @@ directories:
 # opencode
 - path: config/opencode
   target: $HOME/.config/opencode
+  mode: copy
+
+# claude
+- path: config/claude
+  target: $HOME/.config/claude
+  mode: copy
+
+# openspec
+- path: config/openspec
+  target: $HOME/.config/openspec
+
+# openshell
+- path: config/openshell
+  target: $HOME/.config/openshell
   rules:
-  - rule: inPath("opencode")
+  - rule: inPath("openshell")
   mode: copy
