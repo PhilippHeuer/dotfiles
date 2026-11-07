@@ -7,6 +7,6 @@
 
 {
   environment.systemPackages = [
-    inputs.nixpkgs-philippheuer.packages.${pkgs.system}.qodana
+    inputs.nixpkgs-philippheuer.packages.${pkgs.stdenv.hostPlatform.system}.qodana
   ];
 }

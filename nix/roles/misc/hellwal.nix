@@ -2,6 +2,6 @@
 
 {
   environment.systemPackages = [
-    inputs.nixpkgs-philippheuer.packages.${pkgs.system}.hellwal
+    inputs.nixpkgs-philippheuer.packages.${pkgs.stdenv.hostPlatform.system}.hellwal
   ];
 }

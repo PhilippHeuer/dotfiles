@@ -6,6 +6,6 @@
 
 {
   environment.systemPackages = [
-    inputs.nixpkgs-philippheuer.packages.${pkgs.system}.rconcli
+    inputs.nixpkgs-philippheuer.packages.${pkgs.stdenv.hostPlatform.system}.rconcli
   ];
 }

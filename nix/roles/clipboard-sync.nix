@@ -2,7 +2,7 @@
 
 {
   environment.systemPackages = with pkgs; [
-    inputs.nixpkgs-philippheuer.packages.${pkgs.system}.clipboard-sync # clipboard syncronization
+    inputs.nixpkgs-philippheuer.packages.${pkgs.stdenv.hostPlatform.system}.clipboard-sync # clipboard syncronization
   ];
 
   #systemd.user.services.clipboard-sync = {

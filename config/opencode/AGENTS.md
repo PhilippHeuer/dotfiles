@@ -1,3 +1,8 @@
+# Workflow
+
+- Do not run long-running builds, compiles, or test/verification suites unless the user asks.
+- Make the change, inspect the code, report back quickly.
+
 # Tooling
 
 Use the most structured and purpose-built tool that matches the task. Prefer specialized tooling over generic filesystem or text commands when it provides better semantic information.

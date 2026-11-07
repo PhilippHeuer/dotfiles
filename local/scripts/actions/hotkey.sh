@@ -27,7 +27,7 @@ cd "$cwd"
 
 # configuration
 terminal="$HOME/.local/scripts/actions/terminal.sh"
-menu="$HOME/.local/scripts/launcher.sh rofi"
+menu="$HOME/.local/scripts/launcher.sh tmx"
 browser="MOZ_ENABLE_WAYLAND=1 firefox -new-window"
 default_shell=$(getent passwd "$USER" | cut -d: -f7)
 

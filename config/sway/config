@@ -8,6 +8,11 @@
 include ~/.config/sway/settings.d/*
 
 ###
+# system integration (nixos: imports the session environment into systemd and starts graphical-session.target)
+#
+include /etc/sway/config.d/*
+
+###
 # on startup
 #
 
@@ -22,7 +27,7 @@ exec_always --no-startup-id ~/.local/scripts/filter-not-wsl.sh && blueman-applet
 exec_always --no-startup-id swaync # start notification demon
 
 # clipboard manager
-exec_always pkill wl-paste clipboard-sync
+exec_always pkill -f "[w]l-paste|[c]lipboard-sync"
 exec_always sleep 1 && wl-paste --type text --watch cliphist store # clipboard store text data
 exec_always sleep 1 && wl-paste --type image --watch cliphist store # clipboard store image data
 exec_always sleep 5 && systemctl --user restart clipboard-sync.service # sync clipboards (also shares clipboard with windows host in WSL)
@@ -36,5 +41,8 @@ exec_always sleep 1 && ~/.local/scripts/waybar/waybar.sh loop # launch the syste
 #
 include ~/.config/sway/config.d/*
 
-# resolution
-output WL-1 pos 0 0 res "$displaySize"
+# fallback background (overridden by the wallpaper daemon)
+output * bg #1e1e2e solid_color
+
+# machine specific display configuration (provided by the nixos host configuration, optional)
+include /etc/sway-display.conf

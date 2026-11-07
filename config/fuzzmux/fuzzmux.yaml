@@ -102,3 +102,9 @@ layouts:
         commands:
           - command: ldapsearch -v -H {{ldapHost}} -D {{ldapBindDN}} -w "{{ldapBindPassword}}" -b "{{id}}"
           - command: exec bash
+
+# modules
+modules:
+- type: desktop
+- type: ssh
+  start-directory: "~"

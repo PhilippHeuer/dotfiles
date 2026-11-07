@@ -105,8 +105,7 @@
       ./development/dyff.nix # yaml diff
       ./development/tokei.nix # code statistics
       ./development/openapi.nix # openapi linter, changes, ...
-      ./development/opencode.nix # coding agent for the terminal
-      ./development/openshell.nix # openshell
+      #./development/openshell.nix # openshell
       #./development/ollama.nix # ollama cli
       ./development/primecodegen.nix # code generator
       ./development/openapi-generator.nix # code generator
@@ -120,6 +119,39 @@
       ./development/qodana.nix # code quality
       ./development/upx.nix # executable packer
       ./development/minikube.nix # local kubernetes cluster for testing
+      ./development/openspec.nix # spec-driven development
+
+      # language servers
+      ./development/lsp/gopls.nix # go
+      ./development/lsp/nixd.nix # nix
+      ./development/lsp/rust-analyzer.nix # rust
+      ./development/lsp/jdt-language-server.nix # java
+      ./development/lsp/yaml-language-server.nix # yaml
+      ./development/lsp/bash-language-server.nix # bash
+      ./development/lsp/zls.nix # zig
+
+      # formatters
+      ./development/formatters/nixfmt.nix # nix
+      ./development/formatters/shfmt.nix # shell
+      ./development/formatters/nufmt.nix # nushell
+      ./development/formatters/google-java-format.nix # java
+      ./development/formatters/ktfmt.nix # kotlin
+
+      # linters
+      ./development/linters/pylint.nix # python
+      ./development/linters/ansible-lint.nix # ansible
+
+      # static application security testing
+      ./development/sast/gitleaks.nix # secret scanner
+      ./development/sast/betterleaks.nix # secret scanner (gitleaks successor)
+      ./development/sast/semgrep.nix # static analysis
+    ];
+  };
+  # ai coding agents
+  ai = {
+    imports = [
+      ./ai/opencode.nix # coding agent for the terminal
+      ./ai/claude-code.nix # coding agent for the terminal
     ];
   };
   # code editors
@@ -266,7 +298,6 @@
       ./gtk.nix # theming
       ./browser/chrome.nix # web browser
       ./browser/floorp.nix # web browser
-      ./rofi.nix
       ./nemo.nix # file manager
       #./albert.nix # minimal launcher
       ./ags.nix # gtk shell / widget library

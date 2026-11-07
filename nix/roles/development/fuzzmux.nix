@@ -2,6 +2,6 @@
 
 {
   environment.systemPackages = [
-    inputs.nixpkgs-philippheuer.packages.${pkgs.system}.fuzzmux
+    inputs.nixpkgs-philippheuer.packages.${pkgs.stdenv.hostPlatform.system}.fuzzmux
   ];
 }

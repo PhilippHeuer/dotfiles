@@ -17,10 +17,10 @@
     # hyprshade
 
     # wallpaper
-    swww # wayland wallpaper daemon
+    awww # wayland wallpaper daemon (formerly swww)
     swaybg # set wallpaper
     mpvpaper # video wallpaper
-    inputs.nixpkgs-philippheuer.packages.${pkgs.system}.waypaper # wallpaper manager
+    inputs.nixpkgs-philippheuer.packages.${pkgs.stdenv.hostPlatform.system}.waypaper # wallpaper manager
 
     # process management
     htop # interactive process viewer

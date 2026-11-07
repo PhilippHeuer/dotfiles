@@ -62,7 +62,7 @@ let
         };
 
         themeIni = [
-          {section = "General"; key = "Background"; value = "${inputs.nixpkgs-philippheuer.packages.${pkgs.system}.wallpapers}/share/backgrounds/catppuccin-mocha/nice-blue-background.png";}
+          {section = "General"; key = "Background"; value = "${inputs.nixpkgs-philippheuer.packages.${pkgs.stdenv.hostPlatform.system}.wallpapers}/share/backgrounds/catppuccin-mocha/nice-blue-background.png";}
 
           {section = "General"; key = "Font"; value = "JetBrainsMono Nerd Font Mono";}
           {section = "General"; key = "FontSize"; value = "12";}
@@ -76,7 +76,7 @@ let
         themeConfPath = "Themes/astronaut.conf";
       };
       deps = with pkgs; [
-        inputs.nixpkgs-philippheuer.packages.${pkgs.system}.wallpapers
+        inputs.nixpkgs-philippheuer.packages.${pkgs.stdenv.hostPlatform.system}.wallpapers
       ];
     };
     silent-sddm = {
@@ -94,7 +94,7 @@ let
         themeConfPath = "configs/silvia.conf";
       };
       deps = with pkgs; [
-        inputs.nixpkgs-philippheuer.packages.${pkgs.system}.wallpapers
+        inputs.nixpkgs-philippheuer.packages.${pkgs.stdenv.hostPlatform.system}.wallpapers
       ];
     };
   };

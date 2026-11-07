@@ -7,6 +7,6 @@
 
 {
   environment.systemPackages = with pkgs; [
-    inputs.nixpkgs-philippheuer.packages.${pkgs.system}.repofork
+    inputs.nixpkgs-philippheuer.packages.${pkgs.stdenv.hostPlatform.system}.repofork
   ];
 }

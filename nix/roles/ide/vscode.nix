@@ -8,7 +8,7 @@
 }:
 
 let
-  vscodiumPkg = inputs.nixpkgs-philippheuer.packages.${pkgs.system}.vscodium;
+  vscodiumPkg = inputs.nixpkgs-philippheuer.packages.${pkgs.stdenv.hostPlatform.system}.vscodium;
   marketplace = (inputs.nix-vscode-extensions.extensions.${system}.forVSCodeVersion vscodiumPkg.vscodeVersion).vscode-marketplace-release;
 in
 {

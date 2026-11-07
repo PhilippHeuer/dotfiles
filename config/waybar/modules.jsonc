@@ -30,6 +30,33 @@
         "scroll-step": 5,
         "tooltip-format": "Brightness {percent}%"
     },
+    "sway/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "default": "",
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "9": "9",
+            "focused": "󱓻",
+            "urgent": "󱓻"
+        },
+        "persistent-workspaces": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": []
+        },
+        "disable-scroll": false,
+        "disable-scroll-wraparound": true
+    },
     "hyprland/workspaces": {
         "on-click": "activate",
         "format": "{icon}",
@@ -52,7 +79,8 @@
             "2": [],
             "3": [],
             "4": [],
-            "5": []
+            "5": [],
+            "6": []
         },
         "on-scroll-up": "hyprctl dispatch workspace e+1 1>/dev/null",
         "on-scroll-down": "hyprctl dispatch workspace e-1 1>/dev/null",
@@ -60,22 +88,40 @@
         "active-only": false
     },
 
+    // focused window
+    "sway/window": {
+        "format": "{title}",
+        "max-length": 50,
+        "icon": true,
+        "icon-size": 16,
+        "tooltip": true
+    },
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 50,
+        "separate-outputs": true
+    },
+
     // system resources
     "memory": {
         "interval": 10,
-        "format": "<span color='#cba6f7'> 󰾆</span> {percentage}%",
-        "format-alt-click": "click",
+        "format": "󰾆 {percentage}%",
+        "format-alt": "󰾆 {used:0.1f}G",
         "tooltip": true,
         "tooltip-format": "{used:0.1f}GB/{total:0.1f}G",
+        "states": {
+            "warning": 75,
+            "critical": 90
+        },
         "on-click-right": "~/.local/scripts/actions/terminal.sh --title fzf_popup btop"
     },
     "cpu": {
-        "format": "<span color='#89b4fa'> 󰍛</span> {usage}%",
+        "format": "󰍛 {usage}%",
         "states": {
             "warning": 70,
             "critical": 90
         },
-        "interval": 1,
+        "interval": 3,
         "on-click-right": "gnome-system-monitor"
     },
     "temperature": {
@@ -86,30 +132,29 @@
             "/sys/class/thermal/thermal_zone0/temp"
         ],
         "critical-threshold": 82,
-        "format-critical": "<span color='#e57474'>󰈸</span> {temperatureC}°C",
-        "format": "<span color='#94e2d5'> 󰈸</span> {temperatureC}°C ",
+        "format-critical": "󰈸 {temperatureC}°C",
+        "format": "󰈸 {temperatureC}°C",
         "on-click-right": "~/.local/scripts/actions/terminal.sh --title fzf_popup nvtop"
     },
     "custom/nvidia": {
-        "format": "<span color='#94e2d5'> 󰈸</span> {}% ",
+        "format": "󰢮 {}%",
         "exec": "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits",
         "interval": 3,
-        "format-tooltip": "GPU Usage"
+        "tooltip-format": "GPU Usage"
     },
 
     // clock
     "clock": {
         "format": "{:%H:%M %d.%m.%Y}",
-        "tooltip-format": "<tt>{calendar}</tt>",
+        "tooltip-format": "<b>Week {:%V}</b>\n<tt>{calendar}</tt>",
         "calendar": {
         "mode": "month",
         "mode-mon-col": 3,
         "on-scroll": 1,
-        "on-click-right": "mode",
         "format": {
-            "months": "<span color='#ffead3'><b>{}</b></span>",
-            "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
-            "today": "<span color='#ff6699'><b>{}</b></span>"
+            "months": "<span color='#f5e0dc'><b>{}</b></span>",
+            "weekdays": "<span color='#f9e2af'><b>{}</b></span>",
+            "today": "<span color='#f38ba8'><b>{}</b></span>"
         }
         },
         "actions": {
@@ -119,16 +164,20 @@
         "on-scroll-up": "shift_up",
         "on-scroll-down": "shift_down"
         },
+        "timezones": [
+            "Europe/Berlin",
+            "Etc/UTC"
+        ],
         "interval": 15
     },
 
     // network
     "network": {
-        "format-wifi": "<span color='#67b0e8'></span> {icon} {essid}",
-        "format-ethernet": "<span color='#67b0e8'></span> {ifname}",
-        "format-linked": "<span color='#67b0e8'></span> {ifname} (No IP)",
-        "format-disconnected": "<span color='#67b0e8'></span>  Disconnected",
-        "format": "<span color='#67b0e8'></span>  Connected",
+        "format-wifi": " {icon} {essid}",
+        "format-ethernet": " {ifname}",
+        "format-linked": " {ifname} (No IP)",
+        "format-disconnected": "󰖪 Disconnected",
+        "format": " Connected",
         "format-icons": [
             "󰤯 ",
             "󰤟 ",
@@ -138,7 +187,7 @@
         ],
         "tooltip-format-disconnected": "Disconnected",
         "tooltip-format-wifi": "{icon} {essid}\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
-        "on-click": "~/.config/rofi/rofi-wifi-menu.sh &",
+        "on-click": "~/.local/scripts/actions/terminal.sh --title fzf_popup nmtui",
         "tooltip-format-ethernet": "󰀂  {ifname}\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
         "nospacing": 1,
         "interval": 10
@@ -172,8 +221,7 @@
             "connected": "󰂰 ",
             "disconnected": "󰂱 "
         },
-        "tooltip": true,
-        "interval": 10
+        "tooltip": true
     },
 
     // battery
@@ -217,7 +265,7 @@
     "custom/launcher": {
         "format": " 󱄅 ",
         "tooltip": false,
-        "on-click": "~/.local/scripts/launcher.sh rofi &"
+        "on-click": "~/.local/scripts/launcher.sh tmx &"
     },
 
     // wallpaper
@@ -254,23 +302,23 @@
     "custom/notifications": {
         "tooltip": true,
         "tooltip-format": "Left Click: Launch Notification Center\nRight Click: Do not Disturb",
-        "format": "{icon} {}",
+        "format": "{icon}",
         "format-icons": {
-            "notification": "<span foreground='red'><sup></sup></span>",
-            "none": "",
-            "dnd-notification": "<span foreground='red'><sup></sup></span>",
-            "dnd-none": "",
-            "inhibited-notification": "<span foreground='red'><sup></sup></span>",
-            "inhibited-none": "",
-            "dnd-inhibited-notification": "<span foreground='red'><sup></sup></span>",
-            "dnd-inhibited-none": ""
+            "notification": "󰅸",
+            "none": "󰂜",
+            "dnd-notification": "󰂛",
+            "dnd-none": "󰪑",
+            "inhibited-notification": "󰅸",
+            "inhibited-none": "󰂜",
+            "dnd-inhibited-notification": "󰂛",
+            "dnd-inhibited-none": "󰪑"
         },
         "return-type": "json",
-        "exec-if": "which swaync-client",
+        "exec-if": "command -v swaync-client",
         "exec": "swaync-client -swb",
+        "restart-interval": 3, // re-subscribe if swaync wasn't running yet or got restarted
         "on-click": "sleep 0.1 && swaync-client -t -sw",
-        "on-click-right": "swaync-client -d -sw",
-        "escape": true
+        "on-click-right": "swaync-client -d -sw"
     },
 
     // current weather

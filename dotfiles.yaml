@@ -259,6 +259,9 @@ directories:
   - target: $HOME/.config/waybar/themes/current.css
     sources:
       catppuccin-mocha: themes/catppuccin-mocha.css
+      rose-pine: themes/rose-pine.css
+      nord: themes/nord.css
+      tokyo-night: themes/tokyo-night.css
 
 # zellij
 - path: config/zellij

@@ -23,6 +23,11 @@ killall xdg-desktop-portal
 
 # start in proper order
 sleep 1
+if [ -z "$portal_dir" ]; then
+    # no fhs portal binaries (e.g. nixos), portals are managed as systemd user services
+    systemctl --user restart xdg-desktop-portal.service xdg-desktop-portal-wlr.service
+    exit 0
+fi
 $portal_dir/xdg-desktop-portal &
 sleep 2
 $portal_dir/xdg-desktop-portal-wlr &

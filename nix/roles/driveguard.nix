@@ -7,6 +7,6 @@
 
 {
   environment.systemPackages = with pkgs; [
-    inputs.nixpkgs-philippheuer.packages.${pkgs.system}.driveguard
+    inputs.nixpkgs-philippheuer.packages.${pkgs.stdenv.hostPlatform.system}.driveguard
   ];
 }

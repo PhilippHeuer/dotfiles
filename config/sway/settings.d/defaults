@@ -1,5 +1,2 @@
-# default size
-set $displaySize "1080x720"
-
 # logo key
 set $mod Mod4

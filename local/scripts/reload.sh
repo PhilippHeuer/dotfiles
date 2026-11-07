@@ -11,7 +11,7 @@ case "$(detect_wm)" in
     ;;
   hyprland)
     # hyprland reloads by itself, so we only need to reload waybar
-    ~/.local/scripts/waybar.sh
+    ~/.local/scripts/waybar/waybar.sh
     ;;
   *)
     ;;

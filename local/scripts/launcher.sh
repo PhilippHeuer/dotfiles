@@ -24,7 +24,9 @@ esac
 
 echo "Staring Launcher from PID ($pid) / CWD ($cwd)"
 
-if [ "$1" = "rofi" ]; then
+if [ "$1" = "tmx" ]; then
+    ~/.local/scripts/actions/terminal.sh --title fzf_popup tmx desktop
+elif [ "$1" = "rofi" ]; then
     rofi -show
 elif [ "$1" = "albert" ]; then
     # ensure albert is running

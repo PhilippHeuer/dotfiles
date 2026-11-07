@@ -142,6 +142,46 @@ in
     ];
   };
 
+  # runevm (developer virtual machine)
+  runevm = mkConfiguration {
+    username = "phx";
+    extraModules = [
+      # nixos
+      ../nixos/bootloader.nix
+      ../nixos/kernel.nix
+      ../nixos/security.nix
+      ../nixos/tpm.nix
+      ../nixos/pullsecret.nix
+      ../nixos/user-defaults.nix
+      ../nixos/user.nix
+      ../nixos/audio.nix
+      ../nixos/ssh.nix
+      ../nixos/cacerts.nix
+      ../nixos/proxy.nix
+      ../nixos/ntp.nix
+      ../nixos/de-sddm.nix
+      # core
+      nixosRoles.default
+      nixosRoles.security
+      nixosRoles.terminal
+      nixosRoles.wm-sway
+      nixosRoles.desktop
+      # user
+      nixosRoles.secretmanagement # secret management
+      nixosRoles.development # development tools
+      nixosRoles.ai # ai coding agents
+      nixosRoles.ide # ide
+      nixosRoles.lang # language toolchains
+      nixosRoles.container # container runtime
+      nixosRoles.admin # admin tools
+      # misc
+      ../roles/remotedesktop/wayvnc.nix # remote desktop (vnc)
+      #../roles/remotedesktop/sunshine.nix # remote desktop (moonlight)
+      # variant
+      ./runevm
+    ];
+  };
+
   # mhd
   mhd = mkConfiguration {
     username = "phx";
@@ -317,7 +357,6 @@ in
       nixosRoles.streaming # streaming
       nixosRoles.forensic # forensic
       # misc
-      ../roles/misc/qbittorrent.nix # torrent
       ../roles/misc/gramps.nix # genealogy / family tree
       # variant
       ./wsl

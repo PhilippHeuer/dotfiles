@@ -2,7 +2,7 @@
 
 {
   environment.systemPackages = [
-    inputs.nixpkgs-philippheuer.packages.${pkgs.system}.openshell
-    inputs.nixpkgs-philippheuer.packages.${pkgs.system}.openshell-gateway
+    inputs.nixpkgs-philippheuer.packages.${pkgs.stdenv.hostPlatform.system}.openshell
+    inputs.nixpkgs-philippheuer.packages.${pkgs.stdenv.hostPlatform.system}.openshell-gateway
   ];
 }

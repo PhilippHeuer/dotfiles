@@ -112,6 +112,7 @@ if [[ $WM_NAME == "sway" ]]; then
     TASKBAR_HEIGHT=$((40 * RESOLUTION_SCALE / 100))
     RESOLUTION_HEIGHT=$((RESOLUTION_HEIGHT - TASKBAR_HEIGHT)) # 40px for the windows taskbar
     echo "set \$displaySize \"${RESOLUTION_WIDTH}x${RESOLUTION_HEIGHT}\"" > ~/.config/sway/config.d/displaySize
+    echo "output WL-1 pos 0 0 res \$displaySize" >> ~/.config/sway/config.d/displaySize
   else
     rm -f ~/.config/sway/settings.d/wsl
     rm -f ~/.config/sway/config.d/displaySize

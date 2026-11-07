@@ -3,10 +3,23 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
     hooks:
+      # skip generated / templated files that these hooks would break or reject:
+      # - helm charts: templates/*.yaml|tpl contain go templates (not valid yaml), Chart.lock is generated
+      # - openapi/swagger specs: often generated, trailing whitespace in block scalars can be meaningful
       - id: trailing-whitespace # removes trailing whitespace
+        exclude: &skip-templated-and-specs |
+          (?x)(
+            (^|/)templates/.*\.(ya?ml|tpl|txt)$ |
+            (^|/)Chart\.lock$ |
+            (^|/)(openapi|swagger)[^/]*\.(ya?ml|json)$ |
+            (^|/)[^/]+\.(openapi|swagger)\.(ya?ml|json)$ |
+            (^|/)(openapi|swagger)/
+          )
       - id: check-executables-have-shebangs # checks that non-binary executables have a proper shebang
       - id: check-yaml
+        exclude: *skip-templated-and-specs
       - id: check-json
+        exclude: *skip-templated-and-specs
       - id: check-xml
       - id: check-toml
   # renovate: datasource=github-releases depName=zricethezav/gitleaks
@@ -14,3 +27,13 @@ repos:
   #  rev: v8.23.1
   #  hooks:
   #    - id: gitleaks
+  # betterleaks - secret scanner, uses the binary installed via nix (nix/roles/development/sast/betterleaks.nix)
+  - repo: local
+    hooks:
+      - id: betterleaks
+        name: betterleaks
+        description: detect hardcoded secrets in staged changes
+        entry: betterleaks git --pre-commit --redact --staged --verbose
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]

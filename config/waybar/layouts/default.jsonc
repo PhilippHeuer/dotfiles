@@ -1,19 +1,23 @@
 {
     "layer": "top",
     "position": "top",
-    "margin-top": 2,
+    "margin-top": 4,
     "margin-left": 10,
     "margin-right": 10,
-    "margin-bottom": 3,
-    "height": 15,
-    "width": "100%",
+    "margin-bottom": 0,
+    "height": 30,
     "spacing": 0,
+    "reload_style_on_change": true,
     "modules-left": [
         // workspaces
         "group/workspace-group",
 
         // launcher
-        "group/fuzzy-group"
+        "group/fuzzy-group",
+
+        // focused window
+        "sway/window",
+        "hyprland/window"
     ],
     "modules-center": [
         "clock"
@@ -27,53 +31,52 @@
 
         // power and ui
         "group/control-group"
-
     ],
     "group/workspace-group": {
         "orientation": "inherit",
-		"modules": [
-			"custom/launcher",
+        "modules": [
+            "custom/launcher",
             "sway/workspaces",
             "hyprland/workspaces"
-		]
-	},
+        ]
+    },
     "group/fuzzy-group": {
         "orientation": "inherit",
-		"modules": [
-			"custom/fuzzy-project",
+        "modules": [
+            "custom/fuzzy-project",
             "custom/fuzzy-ssh",
             "custom/fuzzy-k8s"
-		]
-	},
+        ]
+    },
     "group/resource-group": {
         "orientation": "inherit",
-		"modules": [
-			"battery",
+        "modules": [
+            "battery",
             "cpu",
             "memory",
-            "temprature"
-		]
-	},
+            "temperature"
+        ]
+    },
     "group/hwcomp-group": {
         "orientation": "inherit",
-		"modules": [
-			"network",
+        "modules": [
+            "network",
             "bluetooth",
             "mpd",
             // "mpris",
             "pulseaudio"
-		]
-	},
+        ]
+    },
     "group/control-group": {
         "orientation": "inherit",
-		"modules": [
-			"custom/wallchange",
+        "modules": [
+            "custom/wallchange",
             "custom/themechange",
             "custom/notifications",
             "custom/separator#line",
             "custom/powermenu"
-		]
-	},
+        ]
+    },
     "include": [
         "~/.config/waybar/modules.jsonc"
     ]

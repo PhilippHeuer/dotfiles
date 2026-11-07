@@ -4,162 +4,206 @@
 * {
   font-family: "JetBrainsMono Nerd Font", "Material Design Icons";
   font-size: 13px;
-  font-weight: bolder;
-  min-height: 15px;
+  font-weight: 500;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
 }
 
 #waybar {
   background: transparent;
   color: @text;
-  margin: 5px 5px;
 }
 
-/* Workspaces */
-#workspaces button {
-  border: none;
+/* Tooltips */
+tooltip {
+  background: @base;
+  border: 1px solid @surface1;
+  border-radius: 8px;
+}
+
+tooltip label {
   color: @text;
-  font-weight: bolder;
-  padding: 3px;
-  margin-left: 5px;
-  background: transparent;
-  box-shadow: none;
+  padding: 2px 4px;
 }
 
-#workspaces button.focused {
-  color: @blue;
-  animation: button_activate .2s ease-in-out;
-}
-#workspaces button.active {
-  color: @blue;
-  animation: button_activate .2s ease-in-out;
-}
-
-#workspaces button.urgent {
-  color: @red;
-  background: radial-gradient(circle, rgba(25, 79, 255, 0.3) 20%, rgba(132, 129, 156, 0) 30%);
-}
-
-#workspaces button.persistent {
-  color: #a9ac88;
-}
-
-#workspaces button.active:hover,
-#workspaces button.urgent:hover {
-  background: inherit;
-}
-
-@keyframes button_activate {
-  from {
-    opacity: .3
-  }
-
-  to {
-    opacity: 1.;
-  }
-}
-
-/* Components */
-#workspaces,
-#network,
-#backlight,
-#wireplumber,
-#clock,
-#cpu,
-#memory,
-#disk,
-#tray,
-#temperature,
-#custom-nvidia,
-#battery,
-#idle_inhibitor,
-#custom-lizzy,
-#bluetooth,
-#pulseaudio,
-#custom-launcher,
-#custom-wallchange,
-#custom-themechange,
-#custom-powermenu,
-#custom-weather,
-#custom-power,
-#custom-notifications,
-#custom-fuzzy-project,
-#custom-fuzzy-ssh,
-#custom-fuzzy-k8s {
-  background-color: @surface0;
-  padding-left: 7.5px;
-  padding-right: 7.5px;
-  padding-top: 2px;
-  padding-bottom: 2px;
-  margin-top: 4px;
-  margin-bottom: 3px;
-  margin-right: 10px;
-  border-radius: 5px 5px 5px 5px;
-}
-
-#backlight, #battery {
-  border-radius: 0;
-}
-
-#tray {
-  margin-right: 1rem;
-  border-radius: 1rem;
-}
-
-/* Component Groups */
+/*
+ * Pills: only groups (and standalone modules) get a background.
+ * Modules inside a group are transparent so there are no nested boxes.
+ */
 #workspace-group,
 #fuzzy-group,
 #resource-group,
 #hwcomp-group,
-#control-group {
+#control-group,
+#window,
+#clock {
   background-color: @surface0;
-  padding-left: 7.5px;
-  padding-right: 7.5px;
-  padding-top: 2px;
-  padding-bottom: 2px;
-  margin-top: 4px;
-  margin-bottom: 3px;
-  margin-right: 10px;
-  border-radius: 5px 5px 5px 5px;
-}
-
-#workspace-group,
-#fuzzy-group,
-#control-group {
-  font-size: 17px;
+  border-radius: 8px;
+  padding: 0 6px;
+  margin: 0 8px 0 0;
 }
 
 #clock {
+  margin: 0;
+}
+
+/* hide the window pill when no window is focused */
+window#waybar.empty #window {
+  background: transparent;
+  padding: 0;
+}
+
+/* Modules inside groups */
+#custom-launcher,
+#workspaces,
+#custom-fuzzy-project,
+#custom-fuzzy-ssh,
+#custom-fuzzy-k8s,
+#battery,
+#cpu,
+#memory,
+#temperature,
+#custom-nvidia,
+#network,
+#bluetooth,
+#mpd,
+#mpris,
+#pulseaudio,
+#backlight,
+#custom-notifications,
+#custom-powermenu,
+#custom-wallchange,
+#custom-themechange,
+#custom-separator {
+  background: transparent;
+  padding: 0 6px;
+  margin: 0;
+}
+
+/* icon-only groups get larger glyphs */
+#workspace-group,
+#fuzzy-group,
+#control-group {
+  font-size: 16px;
+}
+
+/* Hover feedback for clickable modules */
+#custom-launcher:hover,
+#custom-fuzzy-project:hover,
+#custom-fuzzy-ssh:hover,
+#custom-fuzzy-k8s:hover,
+#network:hover,
+#pulseaudio:hover,
+#mpd:hover,
+#custom-notifications:hover,
+#custom-powermenu:hover,
+#custom-wallchange:hover,
+#custom-themechange:hover {
+  background-color: @surface1;
+  border-radius: 6px;
+}
+
+/* Workspaces */
+#workspaces button {
+  color: @overlay1;
+  background: transparent;
+  box-shadow: none;
+  padding: 0 4px;
+  margin: 3px 1px;
+  border-radius: 6px;
+}
+
+#workspaces button:hover {
+  background: @surface1;
+  color: @text;
+}
+
+#workspaces button.persistent {
+  color: @overlay0;
+}
+
+#workspaces button.visible {
+  color: @text;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
   color: @blue;
+  background: @surface1;
+  animation: button_activate .2s ease-in-out;
 }
 
-#battery {
-  color: @green;
+#workspaces button.urgent {
+  color: @base;
+  background: @red;
 }
 
-#battery.charging {
-  color: @green;
+@keyframes button_activate {
+  from { opacity: .3; }
+  to { opacity: 1; }
 }
 
+/* Window title */
+#window {
+  color: @subtext0;
+}
+
+/* Colors */
+#clock { color: @blue; font-weight: bold; }
+#custom-launcher { color: @sapphire; }
+#custom-fuzzy-project { color: @green; }
+#custom-fuzzy-ssh { color: @peach; }
+#custom-fuzzy-k8s { color: @blue; }
+
+#battery { color: @green; }
+#cpu { color: @blue; }
+#memory { color: @mauve; }
+#temperature, #custom-nvidia { color: @teal; }
+#backlight { color: @yellow; }
+
+#network { color: @sapphire; }
+#network.disconnected { color: @overlay1; }
+#bluetooth { color: @blue; }
+#bluetooth.disconnected, #bluetooth.off { color: @overlay1; }
+#mpd, #mpris { color: @mauve; }
+#mpd.disconnected, #mpd.stopped { color: @overlay1; }
+#pulseaudio { color: @maroon; }
+#pulseaudio.muted { color: @overlay1; }
+
+#custom-notifications { color: @text; }
+#custom-notifications.notification,
+#custom-notifications.dnd-notification,
+#custom-notifications.inhibited-notification,
+#custom-notifications.dnd-inhibited-notification { color: @red; }
+#custom-notifications.dnd-none,
+#custom-notifications.dnd-inhibited-none { color: @overlay1; }
+
+#custom-wallchange { color: @pink; }
+#custom-themechange { color: @lavender; }
+#custom-powermenu { color: @red; }
+#custom-separator { color: @surface2; padding: 0 2px; }
+
+/* States */
+#cpu.warning,
+#memory.warning,
 #battery.warning:not(.charging) {
+  color: @peach;
+}
+
+#cpu.critical,
+#memory.critical,
+#temperature.critical,
+#battery.critical:not(.charging) {
   color: @red;
+  animation: blink 1s steps(2) infinite alternate;
 }
 
-#backlight {
-  color: @yellow;
+#battery.charging,
+#battery.plugged {
+  color: @green;
 }
 
-#custom-launcher {
-  color: #1793d1;
-}
-
-#custom-powermenu {
-  color: @red;
-}
-
-#pulseaudio {
-  color: @maroon;
-}
-
-#custom-music {
-  color: @mauve;
+@keyframes blink {
+  to { color: @text; }
 }
