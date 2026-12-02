@@ -2,7 +2,7 @@
 
 let
   # renovate: datasource=docker depName=ghcr.io/berriai/litellm
-  version = "1.111.1";
+  version = "1.112.0";
 in
 {
   # systemd container service
