@@ -37,6 +37,7 @@ tooltip label {
 #hwcomp-group,
 #control-group,
 #window,
+#tray,
 #clock {
   background-color: @surface0;
   border-radius: 8px;
@@ -60,6 +61,7 @@ window#waybar.empty #window {
 #custom-fuzzy-project,
 #custom-fuzzy-ssh,
 #custom-fuzzy-k8s,
+#custom-fuzzy-menu,
 #battery,
 #cpu,
 #memory,
@@ -93,6 +95,7 @@ window#waybar.empty #window {
 #custom-fuzzy-project:hover,
 #custom-fuzzy-ssh:hover,
 #custom-fuzzy-k8s:hover,
+#custom-fuzzy-menu:hover,
 #network:hover,
 #pulseaudio:hover,
 #mpd:hover,
@@ -144,6 +147,28 @@ window#waybar.empty #window {
   to { opacity: 1; }
 }
 
+/* System tray */
+#tray {
+  padding: 0 8px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background-color: @red;
+  border-radius: 6px;
+}
+
+#tray menu {
+  background: @base;
+  color: @text;
+  border: 1px solid @surface1;
+  border-radius: 8px;
+}
+
 /* Window title */
 #window {
   color: @subtext0;
@@ -155,6 +180,7 @@ window#waybar.empty #window {
 #custom-fuzzy-project { color: @green; }
 #custom-fuzzy-ssh { color: @peach; }
 #custom-fuzzy-k8s { color: @blue; }
+#custom-fuzzy-menu { color: @mauve; }
 
 #battery { color: @green; }
 #cpu { color: @blue; }

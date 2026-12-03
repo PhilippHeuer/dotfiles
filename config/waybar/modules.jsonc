@@ -1,6 +1,8 @@
 {
     "tray": {
-        "spacing": 10
+        "icon-size": 16,
+        "spacing": 8,
+        "show-passive-items": true
     },
 
     "wlr/taskbar": {
@@ -349,6 +351,13 @@
         "format": "󱃾 ",
         "exec": "echo; echo k8s",
         "on-click": "~/.local/scripts/actions/terminal.sh --title fzf_popup tmx kubernetes",
+        "interval": "once",
+        "tooltip": true
+    },
+    "custom/fuzzy-menu": {
+        "format": "󰍜 ",
+        "exec": "echo; echo menu",
+        "on-click": "~/.local/scripts/actions/terminal.sh --title fzf_popup tmx menu",
         "interval": "once",
         "tooltip": true
     },

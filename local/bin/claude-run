@@ -8,9 +8,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-IMAGE = "claude-sandbox"
-PROXY = ""  # e.g. "http://127.0.0.1:3128"
 
+IMAGE = "claude-sandbox"
+PROXY = ""
 
 def parse_args():
     p = argparse.ArgumentParser(allow_abbrev=False)

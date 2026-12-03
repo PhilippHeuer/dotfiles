@@ -29,6 +29,9 @@
         // network, bluetooth, audio
         "group/hwcomp-group",
 
+        // system tray (status notifier items, e.g. nm-applet, blueman)
+        "tray",
+
         // power and ui
         "group/control-group"
     ],
@@ -45,7 +48,8 @@
         "modules": [
             "custom/fuzzy-project",
             "custom/fuzzy-ssh",
-            "custom/fuzzy-k8s"
+            "custom/fuzzy-k8s",
+            "custom/fuzzy-menu"
         ]
     },
     "group/resource-group": {

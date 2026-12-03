@@ -1,0 +1,8 @@
+{
+  "runtime.version": "Lua 5.4",
+  "diagnostics.globals": ["hl", "exec_always", "exec_once"],
+  "workspace.library": [
+    "/run/current-system/sw/share/hypr/stubs",
+    "/usr/share/hypr/stubs"
+  ]
+}

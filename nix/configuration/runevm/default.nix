@@ -37,6 +37,16 @@
     WLR_NO_HARDWARE_CURSORS = "1";
   };
 
+  # extra libraries for unpatched (gui) binaries, merged with the base nix-ld libraries from nixos/base.nix
+  programs.nix-ld.libraries = with pkgs; [
+    xorg.libxcb
+    libxkbcommon
+    wayland
+    vulkan-loader
+    fontconfig
+    freetype
+  ];
+
   # auto login into sway, the session is accessed via vnc (wayvnc requires the user password)
   services.displayManager.defaultSession = "sway";
   services.displayManager.autoLogin = {

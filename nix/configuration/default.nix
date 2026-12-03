@@ -280,8 +280,8 @@ in
       # misc
       ../roles/services/postgresql.nix # postgres database
       ../roles/services/neo4j.nix # neo4j
-      ../roles/services/openwebui.nix # openwebui
-      ../roles/services/litellm.nix # litellm
+      #../roles/services/openwebui.nix # openwebui
+      #../roles/services/litellm.nix # litellm
       # variant
       ./vault
     ];
@@ -350,6 +350,7 @@ in
       nixosRoles.secretmanagement # secret management
       nixosRoles.development # development tools
       nixosRoles.ide # ide
+      ../roles/ide/idea-ultimate.nix # idea
       nixosRoles.lang # language toolchains
       nixosRoles.container # container runtime
       nixosRoles.admin # admin tools
