@@ -26,10 +26,10 @@
     #
     # To update nixpkgs (and thus NixOS), pick the nixos-unstable rev from https://status.nixos.org/
     #
-    # stable: github:nixos/nixpkgs/nixos-26.05
+    # stable: github:nixos/nixpkgs/nixos-26.11
     # unstable: github:nixos/nixpkgs/nixos-unstable
     #
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     hardware.url = "github:nixos/nixos-hardware";
 
@@ -88,7 +88,7 @@
 
     # wsl
     nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL?rev=5482f113fd31ebac131d1ebeb2ae90bf0d5e41f5";
+      url = "github:nix-community/NixOS-WSL?rev=bd3c54998610e86ff6531b879fb8d70b6cfda271";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

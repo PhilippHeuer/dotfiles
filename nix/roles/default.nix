@@ -141,6 +141,9 @@
       ./development/linters/pylint.nix # python
       ./development/linters/ansible-lint.nix # ansible
 
+      # static site generator
+      ./development/ssg/rspress.nix # static site generator
+
       # static application security testing
       ./development/sast/gitleaks.nix # secret scanner
       ./development/sast/betterleaks.nix # secret scanner (gitleaks successor)
@@ -192,7 +195,7 @@
       ./admin/click.nix
       ./admin/usql.nix # universal sql client
       ./admin/kafkactl.nix # message brokers
-      ./admin/minioclient.nix # s3
+      #./admin/minioclient.nix # s3 - dead, use awscli2 instead
       ./admin/s3fs.nix # s3
       #./admin/vault.nix # vault
       ./admin/ansible.nix # playbook automation
@@ -297,10 +300,10 @@
       ./wallpapers.nix # wallpapers
       ./gtk.nix # theming
       ./browser/chrome.nix # web browser
-      ./browser/floorp.nix # web browser
+      #./browser/floorp.nix # web browser - unmaintained
       ./nemo.nix # file manager
       #./albert.nix # minimal launcher
-      ./ags.nix # gtk shell / widget library
+      #./ags.nix # gtk shell / widget library
       ./misc/hellwal.nix # color palette generator
     ];
   };

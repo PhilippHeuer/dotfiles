@@ -6,7 +6,7 @@
   ];
 
   boot.binfmt.emulatedSystems = [
-    "wasm32-wasi"
+    "wasm32-wasip1"
     "aarch64-linux"
     #"alpha-linux"
     #"armv6l-linux"

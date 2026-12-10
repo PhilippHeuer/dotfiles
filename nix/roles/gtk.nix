@@ -39,8 +39,8 @@ in
     pkgs.tokyonight-gtk-theme
 
     # rosepine
-    pkgs.rose-pine-gtk-theme
-    pkgs.rose-pine-cursor
+    #pkgs.rose-pine-gtk-theme
+    #pkgs.rose-pine-cursor
 
     # nord
     pkgs.nordic

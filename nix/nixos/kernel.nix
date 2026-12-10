@@ -18,7 +18,7 @@
     kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
 
     # kernel parameters
-    kernelParams = lib.optionals config.boot.initrd.systemd.enable [
+    kernelParams = [
       #"systemd.show_status=false" # hide boot information
       #"quiet" # hide splash screen
       #"fbcon=nodefer" # disable framebuffer console
@@ -57,9 +57,6 @@
     #  options kvm ignore_msrs=1
     #  options kvm report_ignored_msrs=0
     #'';
-
-    # initrd systemd
-    initrd.systemd.enable = lib.mkDefault true;
   };
 
   # enable in-memory compression and swap by zram kernel module
