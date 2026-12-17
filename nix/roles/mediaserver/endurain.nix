@@ -6,7 +6,7 @@
 
 let
   # renovate: datasource=docker depName=ghcr.io/endurain-project/endurain
-  version = "0.22.1";
+  version = "0.22.2";
 in
 {
   # systemd container service
