@@ -2,7 +2,7 @@
 
 let
   # renovate: datasource=docker depName=ghcr.io/arabcoders/watchstate
-  version = "1.11.1";
+  version = "1.11.3";
 in
 {
   # systemd container
