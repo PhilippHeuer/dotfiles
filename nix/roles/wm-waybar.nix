@@ -9,6 +9,8 @@
     # tray utilities
     blueman # GTK-based Bluetooth Manager
     networkmanagerapplet # NetworkManager Control Applet
+    networkmanager_dmenu # wifi/vpn menu for NetworkManager (uses fuzzel)
+    fuzzel # wayland launcher / dmenu replacement
     brightnessctl # control screen brightness
     pamixer # control audio volume from the command line
     wlogout # logout menu

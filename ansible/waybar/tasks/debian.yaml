@@ -3,5 +3,7 @@
   become: yes
   become_user: root
   apt:
-    name: waybar
+    name:
+      - waybar
+      - fuzzel
     state: present

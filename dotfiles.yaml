@@ -40,6 +40,21 @@ directories:
       nord: themes/nord.toml
       tokyo-night: themes/tokyo-night.toml
 
+# fuzzel
+- path: config/fuzzel
+  target: $HOME/.config/fuzzel
+  rules:
+  - rule: inPath("fuzzel")
+  templateFiles:
+   - config/fuzzel/fuzzel.ini
+  themeFiles:
+  - target: $HOME/.config/fuzzel/themes/current.ini
+    sources:
+      catppuccin-mocha: themes/catppuccin-mocha.ini
+      rose-pine: themes/rose-pine.ini
+      nord: themes/nord.ini
+      tokyo-night: themes/tokyo-night.ini
+
 # foot
 - path: config/foot
   target: $HOME/.config/foot
@@ -184,6 +199,12 @@ directories:
       rose-pine: lua/philippheuer/themes/rose-pine.lua
       nord: lua/philippheuer/themes/nord.lua
       tokyo-night: lua/philippheuer/themes/tokyo-night.lua
+
+# networkmanager_dmenu
+- path: config/networkmanager-dmenu
+  target: $HOME/.config/networkmanager-dmenu
+  rules:
+  - rule: inPath("networkmanager_dmenu")
 
 # precommit
 - path: config/precommit

@@ -189,7 +189,9 @@
         ],
         "tooltip-format-disconnected": "Disconnected",
         "tooltip-format-wifi": "{icon} {essid}\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
-        "on-click": "~/.local/scripts/actions/terminal.sh --title fzf_popup nmtui",
+        "on-click": "networkmanager_dmenu",
+        "on-click-right": "nm-connection-editor",
+        "on-click-middle": "~/.local/scripts/actions/terminal.sh --title fzf_popup nmtui",
         "tooltip-format-ethernet": "󰀂  {ifname}\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
         "nospacing": 1,
         "interval": 10

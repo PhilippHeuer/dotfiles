@@ -43,6 +43,11 @@
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
 
+  # enable fn lock, so F1-F12 are function keys and Fn+F1.. are the media keys
+  services.udev.extraRules = ''
+    ACTION=="add|bind", SUBSYSTEM=="platform", DRIVER=="ideapad_acpi", ATTR{fn_lock}="1"
+  '';
+
   # NTFS
   environment.systemPackages = [
     pkgs.ntfs3g
