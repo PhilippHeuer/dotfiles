@@ -282,6 +282,7 @@ in
       nixosRoles.driveencryption # drive encryption
       nixosRoles.drivemonitoring # drive health monitoring
       # misc
+      ../roles/backup/restic.nix # restic backups
       ../roles/services/postgresql.nix # postgres database
       ../roles/services/neo4j.nix # neo4j
       #../roles/services/openwebui.nix # openwebui
@@ -319,6 +320,7 @@ in
       nixosRoles.driveencryption # drive encryption
       nixosRoles.drivemonitoring # drive health monitoring
       # misc
+      ../roles/backup/restic.nix # restic backups
       ../roles/services/postgresql.nix # postgres database
       ../roles/services/openwebui.nix # openwebui
       # variant

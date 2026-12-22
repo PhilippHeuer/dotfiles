@@ -43,10 +43,10 @@
   backup.restic = {
     repository = "/var/lib/backups/restic";
     apps = {
-      paperless = [ "/var/lib/paperless" ];
-      vaultwarden = [ "/var/lib/vaultwarden" ];
-      hass = [ "/var/lib/hass" ];
-      mealie = [ "/var/lib/mealie" ];
+      paperless.paths = [ "/var/lib/paperless" ];
+      vaultwarden.paths = [ "/var/lib/vaultwarden" ];
+      hass.paths = [ "/var/lib/hass" ];
+      mealie.paths = [ "/var/lib/mealie" ];
     };
   };
 

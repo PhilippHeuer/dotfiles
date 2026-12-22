@@ -52,12 +52,47 @@
   services.immich.mediaLocation = "/mnt/ironwolf_zl22hc50/application-data/immich-media";
   virtualisation.oci-containers.containers.komga.volumes = [ "/mnt/ironwolf_zl22hc50/Literature:/mnt/ironwolf_zl22hc50/Literature" ];
 
-  # media disk is mounted at runtime: skip start while unmounted, start once the mount appears
-  systemd.services = lib.genAttrs [ "paperless-scheduler" "paperless-task-queue" "paperless-consumer" "paperless-web" "immich-server" "${config.virtualisation.oci-containers.backend}-komga" ] (_: {
-    unitConfig.ConditionPathIsMountPoint = "/mnt/ironwolf_zl22hc50";
-    wantedBy = [ "mnt-ironwolf_zl22hc50.mount" ];
-    after = [ "mnt-ironwolf_zl22hc50.mount" ];
-  });
+  # backup, one restic job and repo per app (role: roles/backup/restic.nix)
+  backup.restic = {
+    repository = "/mnt/ironwolf_zl22hc50/Backups/Restic";
+    apps = {
+      hass.paths = [ "/var/lib/hass" ];
+      komga.paths = [ "/var/lib/komga" ];
+      jellyfin.paths = [ config.services.jellyfin.dataDir ];
+      paperless.paths = [
+        config.services.paperless.dataDir
+        config.services.paperless.mediaDir
+      ];
+      # huge, many small files: weekly only, monthly snapshots come from retention
+      plex = {
+        paths = [ config.services.plex.dataDir ];
+        exclude = [
+          "*/Plex Media Server/Cache"
+          "*/Plex Media Server/Codecs"
+          "*/Plex Media Server/Crash Reports"
+          "*/Plex Media Server/Logs"
+        ];
+        schedule = "Sun 06:00";
+        pruneOpts = [
+          "--keep-weekly 4"
+          "--keep-monthly 3"
+        ];
+      };
+    };
+  };
+
+  systemd.services = lib.mkMerge [
+    # media disk is mounted at runtime: skip start while unmounted, start once the mount appears
+    (lib.genAttrs [ "paperless-scheduler" "paperless-task-queue" "paperless-consumer" "paperless-web" "immich-server" "${config.virtualisation.oci-containers.backend}-komga" ] (_: {
+      unitConfig.ConditionPathIsMountPoint = "/mnt/ironwolf_zl22hc50";
+      wantedBy = [ "mnt-ironwolf_zl22hc50.mount" ];
+      after = [ "mnt-ironwolf_zl22hc50.mount" ];
+    }))
+    # backups go to the media disk: skip while unmounted (timer-driven, not started on mount)
+    (lib.mapAttrs' (name: _: lib.nameValuePair "restic-backups-${name}" {
+      unitConfig.ConditionPathIsMountPoint = "/mnt/ironwolf_zl22hc50";
+    }) config.backup.restic.apps)
+  ];
 
   # endpoints
   services.traefik.dynamicConfigOptions.http.routers.traefikdashboard.rule = lib.mkForce "Host(`traefik.philippheuer.de`)";
