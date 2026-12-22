@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   username,
   lib,
@@ -49,6 +50,14 @@
   # media directories
   services.paperless.mediaDir = "/mnt/ironwolf_zl22hc50/application-data/paperless-media";
   services.immich.mediaLocation = "/mnt/ironwolf_zl22hc50/application-data/immich-media";
+  virtualisation.oci-containers.containers.komga.volumes = [ "/mnt/ironwolf_zl22hc50/Literature:/mnt/ironwolf_zl22hc50/Literature" ];
+
+  # media disk is mounted at runtime: skip start while unmounted, start once the mount appears
+  systemd.services = lib.genAttrs [ "paperless-scheduler" "paperless-task-queue" "paperless-consumer" "paperless-web" "immich-server" "${config.virtualisation.oci-containers.backend}-komga" ] (_: {
+    unitConfig.ConditionPathIsMountPoint = "/mnt/ironwolf_zl22hc50";
+    wantedBy = [ "mnt-ironwolf_zl22hc50.mount" ];
+    after = [ "mnt-ironwolf_zl22hc50.mount" ];
+  });
 
   # endpoints
   services.traefik.dynamicConfigOptions.http.routers.traefikdashboard.rule = lib.mkForce "Host(`traefik.philippheuer.de`)";
