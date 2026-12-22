@@ -243,6 +243,10 @@ in
       ../roles/homeautomation/blocky.nix # blocky dns
       ../roles/homeautomation/homeassistant.nix # home automation
       ../roles/mediaserver/paperless.nix # paperless document management
+      ../roles/services/mealie.nix # recipe manager
+      ../roles/services/vaultwarden.nix # password manager
+      #../roles/vpn/tailscale.nix # tailscale vpn
+      ../roles/backup/restic.nix # restic backups
       # variant
       ./ahd
     ];
@@ -357,6 +361,8 @@ in
       nixosRoles.communication # communication
       nixosRoles.streaming # streaming
       nixosRoles.forensic # forensic
+      nixosRoles.driveencryption # drive encryption
+      nixosRoles.drivemonitoring # drive health monitoring
       # misc
       ../roles/misc/gramps.nix # genealogy / family tree
       # variant
