@@ -75,6 +75,65 @@
     };
   };
 
+  # Microphone and Speaker over RTP
+  # ffmpeg.exe -list_devices true -f dshow -i dummy
+  # ffmpeg.exe -f dshow -i audio="Mikrofon (Vendor)" -ac 2 -ar 44100 -c:a pcm_s16be -f rtp -payload_type 10 rtp://10.98.0.133:5004
+  # ffplay.exe -hide_banner -nodisp -protocol_whitelist file,udp,rtp -f rtp rtp://0.0.0.0:5006
+  # wpctl status
+  services.pipewire.extraConfig.pipewire."10-rtp-microphone" = {
+    "context.modules" = [
+      {
+        name = "libpipewire-module-rtp-source";
+
+        args = {
+          "source.ip" = "0.0.0.0";
+          "source.port" = 5004;
+
+          "sess.media" = "audio";
+          "sess.latency.msec" = 100;
+          "sess.ignore-ssrc" = true; # ffmpeg picks a new random ssrc on every start
+
+          "audio.format" = "S16BE";
+          "audio.rate" = 44100;
+          "audio.channels" = 2;
+
+          "stream.props" = {
+            "media.class" = "Audio/Source";
+            "node.name" = "network-mic";
+            "node.description" = "Network Microphone";
+            "rtp.payload" = "10";
+          };
+        };
+      }
+    ];
+  };
+  services.pipewire.extraConfig.pipewire."20-rtp-output" = {
+    "context.modules" = [
+      {
+        name = "libpipewire-module-rtp-sink";
+
+        args = {
+          "destination.ip" = "10.98.0.122";
+          "destination.port" = 5006;
+
+          "sess.name" = "network-player";
+          "sess.media" = "audio";
+
+          "audio.format" = "S16BE";
+          "audio.rate" = 44100;
+          "audio.channels" = 2;
+
+          "stream.props" = {
+            "media.class" = "Audio/Sink";
+            "node.name" = "network-player";
+            "node.description" = "Network Player";
+          };
+        };
+      }
+    ];
+  };
+  networking.firewall.allowedUDPPorts = [ 5004 ];
+
   # secrets
   sops.age.keyFile = lib.mkForce "/home/${username}/.config/sops/age/keys.txt";
 }

@@ -57,6 +57,7 @@
     stdenv.cc.cc
     glib
     zlib
+    alsa-lib
   ];
 
   # no idea where this dependency comes from
