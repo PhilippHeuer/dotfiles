@@ -135,6 +135,8 @@ in
       nixosRoles.communication # communication
       #nixosRoles.streaming # streaming
       #nixosRoles.forensic # forensic
+      # misc
+      ../roles/browser/firefox.nix # web browser
       #../roles/multimedia/plex-player.nix
       #../roles/multimedia/jellyfin-player.nix
       # variant
